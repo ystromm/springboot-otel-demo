@@ -1,0 +1,25 @@
+chaos:
+  monkey:
+    enabled: false
+    watcher:
+      rest-controller: true
+      component: true
+      repository: true
+      service: false
+    assaults:
+      level: 5
+      deterministic: true
+      latency-active: false
+      latency-range-start: 500
+      latency-range-end: 1500
+      exceptions-active: false
+      kill-app-active: false
+
+management:
+  endpoint:
+    chaosmonkey:
+      access: unrestricted
+  endpoints:
+    web:
+      exposure:
+        include: health,chaosmonkey

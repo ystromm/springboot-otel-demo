@@ -1,3 +1,7 @@
+chaos:
+  monkey:
+    enabled: false
+
 spring:
   application:
     name: b
@@ -15,6 +19,6 @@ spring:
         spring.json.value.default.type: com.example.b.PaymentEvent
         spring.json.use.type.headers: false
     listener:
-      observation-enabled: true 
+      observation-enabled: true
     template:
       observation-enabled: true

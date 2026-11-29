@@ -1,3 +1,7 @@
+chaos:
+  monkey:
+    enabled: false
+
 spring:
   application:
     name: a
