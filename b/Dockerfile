@@ -16,4 +16,4 @@ ADD https://github.com/open-telemetry/opentelemetry-java-instrumentation/release
 COPY --from=build /workspace/target/*.jar app.jar
 
 EXPOSE 8080
-ENTRYPOINT ["java", "-javaagent:/app/opentelemetry-javaagent.jar", "-jar", "/app/app.jar"]
+ENTRYPOINT ["sh", "-c", "if [ \"${OTEL_OPERATOR_INJECTED:-false}\" = \"true\" ]; then exec java -jar /app/app.jar; else exec java -javaagent:/app/opentelemetry-javaagent.jar -jar /app/app.jar; fi"]
